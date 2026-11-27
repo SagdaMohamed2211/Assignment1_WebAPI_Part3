@@ -1,0 +1,20 @@
+[
+  {
+    "PatientName": "Sagda Mohamed",
+    "DoctorName": "Dr. Sara",
+    "AppointmentDate": "2026-11-10T10:00:00"
+  },
+  {
+    "PatientName": "Marwan Hamed",
+    "DoctorName": "Dr. Ahmed",
+    "AppointmentDate": "2026-11-11T12:00:00"
+  },
+  {
+    "PatientName": "Basmala Mohamed",
+    "DoctorName": "Dr. Mona",
+    "AppointmentDate": "2026-11-12T14:00:00"
+  }
+]
+
+
+

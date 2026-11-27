@@ -37,7 +37,7 @@ namespace Assignment1_WebAPI_Part3.Migrations
 
                     b.HasIndex("Doctorid");
 
-                    b.ToTable("Appointments");
+                    b.ToTable("Appointments", (string)null);
                 });
 
             modelBuilder.Entity("Assignment1_WebAPI_Part3.Entities.Doctor", b =>
@@ -50,15 +50,17 @@ namespace Assignment1_WebAPI_Part3.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("Specialization")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("id");
 
-                    b.ToTable("Doctors");
+                    b.ToTable("Doctors", (string)null);
                 });
 
             modelBuilder.Entity("Assignment1_WebAPI_Part3.Entities.Patient", b =>
@@ -74,11 +76,12 @@ namespace Assignment1_WebAPI_Part3.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("id");
 
-                    b.ToTable("Patients");
+                    b.ToTable("Patients", (string)null);
                 });
 
             modelBuilder.Entity("Assignment1_WebAPI_Part3.Entities.Appointment", b =>
