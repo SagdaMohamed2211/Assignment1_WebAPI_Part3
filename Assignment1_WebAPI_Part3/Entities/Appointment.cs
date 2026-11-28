@@ -11,7 +11,7 @@ namespace Assignment1_WebAPI_Part3.Entities
 
         public DateTime AppointmentDate { get; set; }
 
-        public Patient Patient { get; set; }
-        public Doctor Doctor { get; set; }
+        public Patient Patient { get; set; } = null!;
+        public Doctor Doctor { get; set; } = null!;
     }
 }

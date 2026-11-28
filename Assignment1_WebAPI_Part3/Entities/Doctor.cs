@@ -4,11 +4,10 @@
     {
         public int id { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
-        public string Specialization { get; set; }
+        public string Specialization { get; set; } = string.Empty;
 
-
-        public ICollection<Appointment> Appointments { get; set; }
+        public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
     }
 }

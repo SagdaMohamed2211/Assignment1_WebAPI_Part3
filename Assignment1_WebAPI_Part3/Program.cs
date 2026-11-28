@@ -1,5 +1,6 @@
-
 using Assignment1_WebAPI_Part3.Data;
+using Assignment1_WebAPI_Part3.Helper;
+using Assignment1_WebAPI_Part3.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Assignment1_WebAPI_Part3
@@ -47,7 +48,12 @@ namespace Assignment1_WebAPI_Part3
             app.UseAuthorization();
             app.MapControllers();
 
+            builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+
             app.Run();
+
         }
     }
 }
