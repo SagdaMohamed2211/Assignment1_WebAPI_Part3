@@ -1,7 +1,14 @@
 using Assignment1_WebAPI_Part3.Data;
 using Assignment1_WebAPI_Part3.Helper;
 using Assignment1_WebAPI_Part3.Repositories;
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+
+using Microsoft.Extensions.DependencyInjection;
+
+using AutoMapper;
+
+
 
 namespace Assignment1_WebAPI_Part3
 {
@@ -19,6 +26,16 @@ namespace Assignment1_WebAPI_Part3
 
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
+
+            builder.Services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<DoctorProfile>();
+                cfg.AddProfile<PatientProfile>();
+            });
+
+            builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 
             var app = builder.Build();
 
@@ -79,10 +96,6 @@ namespace Assignment1_WebAPI_Part3
             app.UseHttpsRedirection();
             app.UseAuthorization();
             app.MapControllers();
-
-            builder.Services.AddScoped<IPatientRepository, PatientRepository>();
-            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
-            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 
             app.Run();
 
